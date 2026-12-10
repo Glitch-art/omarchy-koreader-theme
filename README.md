@@ -15,11 +15,11 @@ recording the desktop moves through a light theme and several dark ones: book
 page, footer, file manager and monochrome icons all repaint in about a second,
 with no KOReader restart:
 
-![KOReader following several Omarchy themes](demo-live-theme-switch.gif)
+![KOReader following several Omarchy themes](assets/demo-live-theme-switch.gif)
 
 | Flexoki Light | Tokyo Night |
 | --- | --- |
-| ![Flexoki Light home screen](screenshot-flexoki_light-koreader_home.png) | ![Tokyo Night home screen](screenshot-tokyo_night-koreader_home.png) |
+| ![Flexoki Light home screen](assets/screenshot-flexoki-light-home.png) | ![Tokyo Night home screen](assets/screenshot-tokyo-night-home.png) |
 
 ## How it works
 
