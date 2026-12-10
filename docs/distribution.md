@@ -20,8 +20,8 @@
 - [x] Plugin version set in `_meta.lua`.
 - [x] Replace `OWNER` in the README clone URL.
 - [x] Add screenshots (light/dark page, file manager, menu).
-- [ ] Tag `v1.0.0` and attach `omarchy-theme.koplugin.zip`.
-- [ ] Publish with topics `koreader-plugin`, `omarchy`, `omarchy-theme`.
+- [x] Tag `v1.0.0` and attach `omarchy-theme.koplugin.zip`.
+- [x] Publish with topics `koreader-plugin`, `omarchy`, `omarchy-theme`.
 
 ## GitHub
 
