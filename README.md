@@ -44,7 +44,7 @@ so a reader running in parallel never sees a half‑written palette.
 ## Install
 
 ```bash
-git clone https://github.com/<you>/omarchy-koreader-theme
+git clone https://github.com/OWNER/omarchy-koreader-theme   # replace OWNER
 cd omarchy-koreader-theme
 ./install.sh
 ```

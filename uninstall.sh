@@ -75,7 +75,9 @@ info "removed generated palette and state"
 
 backup="$SETTINGS.bak.$(date +%Y-%m-%d-%H%M%S)"
 [[ -e $backup ]] && backup="$backup.$$"
+umask 077
 cp -a "$SETTINGS" "$backup"
+chmod 600 "$backup" 2>/dev/null || true
 info "backup:          $backup"
 
 # Drop plugin-owned keys and the page background the plugin wrote.

@@ -9,6 +9,20 @@
 | KOReader AppStore | `omarchy-theme.koplugin.zip` | no → `colors.toml` fallback |
 | AUR (optional) | hook + plugin payload under `/usr/share` | yes, via explicit install command |
 
+## Pre-publish checklist
+
+- [x] GPL-3.0-or-later `LICENSE` in the repo.
+- [x] `SECURITY.md` with data-touched table and reporting channel.
+- [x] CI runs Lua + hook tests and builds the zip
+      (`.github/workflows/tests.yml`).
+- [x] No personal paths, secrets or generated files tracked
+      (`grep -rIn '/home/' .` is clean).
+- [x] Plugin version set in `_meta.lua`.
+- [ ] Replace `OWNER` in the README clone URL.
+- [ ] Add screenshots (light/dark page, file manager, menu).
+- [ ] Tag `v1.0.0` and attach `omarchy-theme.koplugin.zip`.
+- [ ] Publish with topics `koreader-plugin`, `omarchy`, `omarchy-theme`.
+
 ## GitHub
 
 * Public repo `omarchy-koreader-theme`.
