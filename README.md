@@ -10,10 +10,12 @@ KOReader on every `omarchy theme set`.
 
 ## Demo
 
-Live switch from Flexoki Light to Tokyo Night while KOReader is open — no
-restart, page and interface repaint in about a second:
+KOReader follows the active Omarchy theme while it is open. In this 50-second
+recording the desktop moves through a light theme and several dark ones: book
+page, footer, file manager and monochrome icons all repaint in about a second,
+with no KOReader restart:
 
-![Live theme switch in KOReader](demo-live-theme-switch.gif)
+![KOReader following several Omarchy themes](demo-live-theme-switch.gif)
 
 | Flexoki Light | Tokyo Night |
 | --- | --- |
