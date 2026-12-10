@@ -104,10 +104,11 @@ local function install()
     local textbox_render = TextBoxWidget._renderText
     if textbox_render then
         function TextBoxWidget:_renderText(...)
-            local fg = self.fgcolor
+            local fg, bg = self.fgcolor, self.bgcolor
             self.fgcolor = map_fg(fg)
+            self.bgcolor = map_bg(bg)
             local ok, a, b = pcall(textbox_render, self, ...)
-            self.fgcolor = fg
+            self.fgcolor, self.bgcolor = fg, bg
             if not ok then
                 logger.err("omarchy-theme: TextBoxWidget:", a)
                 return

@@ -105,5 +105,18 @@ else
     fail "missing KOReader dir" "rc=$rc"
 fi
 
+# Theme names with quotes/backslashes must still produce valid JSON
+dir="$work/escaping"
+mkdir -p "$dir/data"
+weird='evil"name\back$slash'
+KOREADER_DATA_DIR="$dir/data" KOREADER_COLORS_FILE="$FIXTURES/lupine.toml" \
+KOREADER_STATE_DIR="$dir/state" KOREADER_THEME_COLOR_BIN=/nonexistent \
+    bash "$HOOK" "$weird" >/dev/null 2>&1
+if jq -e --arg name "$weird" '.name == $name' "$dir/data/omarchy-theme.json" >/dev/null 2>&1; then
+    ok "theme name is JSON-escaped"
+else
+    fail "theme name escaping" "invalid JSON or wrong name"
+fi
+
 printf '\n%d passed, %d failed\n' "$passed" "$failed"
 [[ $failed -eq 0 ]]

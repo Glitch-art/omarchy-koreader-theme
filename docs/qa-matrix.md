@@ -21,6 +21,7 @@ Record the result and keep the screenshot.
 | Links | accent visible | accent visible |
 | Page surround / gap | panel tone | panel tone |
 | Top/bottom menus | readable, no white slabs | readable, no black slabs |
+| File manager list rows | paper background, ink text | paper background, ink text |
 | TOC / bookmarks dialog | readable | readable |
 | Dictionary popup | readable | readable |
 | Footnote popup | readable | readable |

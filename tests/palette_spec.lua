@@ -133,5 +133,18 @@ check("derive fills panel and border", function()
     end
 end)
 
+check("roles ignore non-string colour values", function()
+    local p = Core.derive(Core.roles({
+        background = 123,
+        foreground = {},
+        accent = true,
+        mode = {},
+    }))
+    eq(p.paper, "#ffffff", "paper")
+    eq(p.ink, "#000000", "ink")
+    eq(p.accent, "#3264eb", "accent")
+    eq(p.mode, "light", "mode")
+end)
+
 io.write(string.format("\n%d passed, %d failed\n", passed, failed))
 os.exit(failed == 0 and 0 or 1)

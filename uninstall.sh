@@ -46,6 +46,10 @@ HOOK_DIR="${OMARCHY_HOOK_DIR:-$HOME/.config/omarchy/hooks/theme-set.d}"
 STATE_FILE="$KO_DATA/omarchy-theme.state"
 SETTINGS="$KO_DATA/settings.reader.lua"
 
+[[ -n ${HOME:-} ]] || die "HOME is not set"
+[[ -n $KO_DATA && $KO_DATA != "/" ]] || die "refusing unsafe KOReader data dir: '$KO_DATA'"
+[[ -n $HOOK_DIR && $HOOK_DIR != "/" ]] || die "refusing unsafe hook dir: '$HOOK_DIR'"
+
 prev_night_mode="false"
 if [[ -f $STATE_FILE ]]; then
     prev_night_mode="$(sed -n 's/^prev_night_mode=//p' "$STATE_FILE" | head -1)"
@@ -70,6 +74,7 @@ info "removed generated palette and state"
 [[ -f $SETTINGS ]] || exit 0
 
 backup="$SETTINGS.bak.$(date +%Y-%m-%d-%H%M%S)"
+[[ -e $backup ]] && backup="$backup.$$"
 cp -a "$SETTINGS" "$backup"
 info "backup:          $backup"
 

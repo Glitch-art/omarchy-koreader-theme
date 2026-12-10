@@ -111,6 +111,23 @@ KOReader plugin is not eligible.
 * `appearance.koplugin` also rewrites widget colours. Do not enable both at
   the same time.
 
+## Privacy and security
+
+* **No network access.** Neither the plugin nor the hook makes requests, and
+  there is no telemetry or analytics.
+* **Minimal reads.** The plugin reads only Omarchy's theme state
+  (`theme.name`, `theme.generation`, `colors.toml`) and its own file in the
+  KOReader data dir. It does not read books, dictionaries, history or
+  settings beyond the keys it owns.
+* **Data, not code.** `omarchy-theme.json` is decoded with LuaJSON, never
+  executed. Themes cannot inject Lua.
+* **Bounded input.** The generated file is ignored above 64 KiB, every field
+  is type-checked, and only validated `#rrggbb` colours are applied.
+* **Safe writes.** The hook writes with `mktemp` + `mv` (atomic) and the
+  resulting file is user-only (`0600`).
+* **User-level only.** `install.sh`/`uninstall.sh` never use `sudo`, refuse
+  unsafe target paths, and back up `settings.reader.lua` before editing it.
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).

@@ -54,6 +54,19 @@ Rules:
 * `generation` lets the plugin detect a hook that failed or never ran.
 * The file lives in KOReader's data dir, which the user owns.
 
+## Security and privacy
+
+* No network, telemetry or analytics anywhere in the hook or plugin.
+* The plugin reads only `$HOME/.local/state/omarchy/current/theme*` and its
+  own files inside the KOReader data dir.
+* `omarchy-theme.json` is pure data, decoded with LuaJSON (no `dofile`).
+* `palette.lua` rejects payloads over 64 KiB, type-checks every field, and
+  accepts only `#rrggbb`/`0xrrggbb` colour strings. Invalid values fall back
+  to `colors.toml` defaults.
+* The hook writes atomically (`mktemp` + `mv`) with `0600` permissions.
+* `install.sh`/`uninstall.sh` run unprivileged, refuse `/` or empty targets,
+  and take a timestamped backup of `settings.reader.lua`.
+
 ## Why a hook and not a template
 
 Omarchy supports two native patterns:

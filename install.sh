@@ -34,6 +34,10 @@ KO_DATA="$(find_ko_data)"
 HOOK_DIR="${OMARCHY_HOOK_DIR:-$HOME/.config/omarchy/hooks/theme-set.d}"
 STATE_DIR="${KOREADER_STATE_DIR:-$HOME/.local/state/omarchy/current}"
 
+[[ -n ${HOME:-} ]] || die "HOME is not set"
+[[ -n $KO_DATA && $KO_DATA != "/" ]] || die "refusing unsafe KOReader data dir: '$KO_DATA'"
+[[ -n $HOOK_DIR && $HOOK_DIR != "/" ]] || die "refusing unsafe hook dir: '$HOOK_DIR'"
+
 [[ -f $REPO_DIR/plugin/$PLUGIN_NAME/main.lua ]] || die "plugin sources not found next to install.sh"
 
 info "KOReader data dir: $KO_DATA"
