@@ -18,8 +18,8 @@
 - [x] No personal paths, secrets or generated files tracked
       (`grep -rIn '/home/' .` is clean).
 - [x] Plugin version set in `_meta.lua`.
-- [ ] Replace `OWNER` in the README clone URL.
-- [ ] Add screenshots (light/dark page, file manager, menu).
+- [x] Replace `OWNER` in the README clone URL.
+- [x] Add screenshots (light/dark page, file manager, menu).
 - [ ] Tag `v1.0.0` and attach `omarchy-theme.koplugin.zip`.
 - [ ] Publish with topics `koreader-plugin`, `omarchy`, `omarchy-theme`.
 

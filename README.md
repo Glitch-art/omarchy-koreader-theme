@@ -8,6 +8,17 @@ No third‑party theme plugin is used. This project ships its own KOReader
 plugin plus a native Omarchy `theme-set.d` hook, so the palette is pushed to
 KOReader on every `omarchy theme set`.
 
+## Demo
+
+Live switch from Flexoki Light to Tokyo Night while KOReader is open — no
+restart, page and interface repaint in about a second:
+
+![Live theme switch in KOReader](demo-live-theme-switch.gif)
+
+| Flexoki Light | Tokyo Night |
+| --- | --- |
+| ![Flexoki Light home screen](screenshot-flexoki_light-koreader_home.png) | ![Tokyo Night home screen](screenshot-tokyo_night-koreader_home.png) |
+
 ## How it works
 
 ```
@@ -44,7 +55,7 @@ so a reader running in parallel never sees a half‑written palette.
 ## Install
 
 ```bash
-git clone https://github.com/OWNER/omarchy-koreader-theme   # replace OWNER
+git clone https://github.com/Glitch-art/omarchy-koreader-theme
 cd omarchy-koreader-theme
 ./install.sh
 ```
